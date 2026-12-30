@@ -1,0 +1,126 @@
+/**
+ * Freebuff Persian RTL — stylesheet
+ *
+ * Injected with `cssOrigin: "user"`. In the CSS cascade a normal user rule sits
+ * below normal author rules, so rules that must win over Capy's own utilities
+ * carry `!important` (an important user rule outranks everything an author can
+ * declare). Text direction lives on the text element itself; layout containers
+ * are never mirrored.
+ *
+ * Developer : Hadi Mirdamadi
+ * Date      : 2026-12-28
+ * Version   : 1.0.0
+ * Website   : hamirweb.ir
+ */
+
+/* Prose blocks the script has not tagged yet: pick direction from content. */
+p:not([data-freebuff-rtl]),
+li:not([data-freebuff-rtl]),
+blockquote:not([data-freebuff-rtl]),
+dt:not([data-freebuff-rtl]),
+dd:not([data-freebuff-rtl]),
+figcaption:not([data-freebuff-rtl]),
+summary:not([data-freebuff-rtl]),
+caption:not([data-freebuff-rtl]),
+td:not([data-freebuff-rtl]),
+th:not([data-freebuff-rtl]),
+h1:not([data-freebuff-rtl]),
+h2:not([data-freebuff-rtl]),
+h3:not([data-freebuff-rtl]),
+h4:not([data-freebuff-rtl]),
+h5:not([data-freebuff-rtl]),
+h6:not([data-freebuff-rtl]) {
+  unicode-bidi: plaintext;
+}
+
+/* Persian text: right aligned, Vazirmatn font. */
+[data-freebuff-rtl="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+  font-family: "Vazirmatn", "Inter", "Segoe UI", Tahoma, sans-serif !important;
+  line-height: 1.5rem !important;
+}
+
+/* Code stays monospace inside Persian paragraphs. */
+[data-freebuff-rtl="rtl"] code,
+[data-freebuff-rtl="rtl"] pre,
+[data-freebuff-rtl="rtl"] kbd,
+[data-freebuff-rtl="rtl"] samp {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace !important;
+}
+
+/* Capy marks inline text spans with `unicode-bidi: plaintext`, which makes a
+   Persian sentence that starts with an English word ("zip را باز کنید…")
+   render left-to-right. Inside our RTL elements the paragraph direction must
+   win over the first character of the span. */
+[data-freebuff-rtl="rtl"],
+[data-freebuff-rtl="rtl"]
+  *:not(code):not(pre):not(kbd):not(samp):not(math):not(.katex):not(.katex *) {
+  unicode-bidi: normal !important;
+}
+
+/* Formula and code fragments keep their own left-to-right isolation. */
+[data-freebuff-rtl="rtl"] code,
+[data-freebuff-rtl="rtl"] pre,
+[data-freebuff-rtl="rtl"] kbd,
+[data-freebuff-rtl="rtl"] samp,
+[data-freebuff-rtl="rtl"] .katex,
+[data-freebuff-rtl="rtl"] math {
+  direction: ltr;
+  unicode-bidi: isolate !important;
+}
+
+/* Persian lists: bullets and numbers sit on the right of the text. */
+ul[data-freebuff-rtl="rtl"],
+ol[data-freebuff-rtl="rtl"] {
+  padding-left: 0;
+  padding-inline-start: 1.5rem;
+}
+
+/* Code, math and formulas always stay left to right. */
+pre,
+code,
+kbd,
+samp,
+.katex,
+.katex-display,
+math {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+pre {
+  text-align: left;
+}
+
+/* Composer, search fields and other editable inputs: Vazirmatn in any direction. */
+textarea[dir="auto"],
+textarea[dir="rtl"],
+input[dir="auto"],
+input[dir="rtl"],
+[contenteditable="true"][dir="auto"],
+[contenteditable="true"][dir="rtl"] {
+  font-family: "Vazirmatn", "Inter", "Segoe UI", Tahoma, sans-serif !important;
+}
+
+/* The rich composer wraps its text in paragraphs; keep them on the same font. */
+[contenteditable="true"][dir="auto"] p,
+[contenteditable="true"][dir="auto"] div,
+[contenteditable="true"][dir="rtl"] p,
+[contenteditable="true"][dir="rtl"] div {
+  font-family: inherit;
+}
+
+/* Sidebar title fade: the app paints a 24px right-edge fade for LTR ellipsis.
+   A Persian title is right-aligned, so that overlay would cover its first
+   letters; mirror the fade to the left (where RTL truncation happens). */
+.workspace-sidebar-thread .sidebar-thread-title[data-freebuff-rtl="rtl"]::after {
+  inset: 0 auto 0 0 !important;
+  background: linear-gradient(to left, transparent, var(--dk-sidebar-row-background)) !important;
+}
+
+/* Do not imply a direction the row does not have: the row stays LTR so
+   English titles stay left-aligned; only the Persian title itself is RTL. */
+.workspace-sidebar-thread .sidebar-thread-title[data-freebuff-rtl="rtl"] {
+  text-align: right !important;
+}

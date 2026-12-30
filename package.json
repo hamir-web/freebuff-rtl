@@ -1,0 +1,14 @@
+{
+  "name": "freebuff-persian-rtl",
+  "version": "1.0.0",
+  "description": "Automatic right-to-left layout and Vazirmatn font for Persian text in Freebuff Desktop",
+  "author": "Hadi Mirdamadi (hamirweb.ir)",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "install:patch": "node scripts/install.mjs install",
+    "uninstall:patch": "node scripts/install.mjs restore"
+  }
+}
